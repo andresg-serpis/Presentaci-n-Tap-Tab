@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5c1a1b">
+<title>TapTab Hostelero · Panel de Control</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%235c1a1b'/><circle cx='50' cy='50' r='18' fill='none' stroke='%23d4a24e' stroke-width='6'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">((•))</div>
+    <div><strong>Tap<span>Tab</span></strong><small>HOSTELERO</small></div>
+  </div>
+  <nav class="side-nav">
+    <button class="side-btn active" data-view="dashboard">📊 <span>Métricas</span></button>
+    <button class="side-btn" data-view="orders">🧾 <span>Comandas <em id="orderBadge" class="badge">3</em></span></button>
+    <button class="side-btn" data-view="reviews">⭐ <span>Reseñas <em id="reviewBadge" class="badge gold">2</em></span></button>
+    <button class="side-btn" data-view="menu">🍽️ <span>Mi carta</span></button>
+  </nav>
+  <div class="side-footer">
+    <div class="venue-card">
+      <strong>Casa Brasa &amp; Bodega</strong>
+      <small>Valencia · 12 mesas NFC</small>
+      <span class="status-dot">● Abierto ahora</span>
+    </div>
+    <p class="pack">Pack Pro · <b>Mes 1 gratis</b></p>
+  </div>
+</aside>
+
+<!-- ===== MAIN ===== -->
+<main class="main">
+  <header class="topbar-m">
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <div>
+      <h1 id="viewTitle">Métricas del negocio</h1>
+      <p class="subtitle" id="viewSub">Hoy · Sábado 13 dic 2026 · Actualizado hace 2 min</p>
+    </div>
+    <div class="top-actions">
+      <button class="pill-btn" id="rangeBtn">📅 Últimos 7 días ▾</button>
+      <div class="avatar" title="Dueño">MR</div>
+    </div>
+  </header>
+
+  <!-- ===== VIEW: DASHBOARD ===== -->
+  <section class="view active" id="view-dashboard">
+    <!-- KPI cards -->
+    <div class="kpi-row">
+      <article class="kpi">
+        <span class="kpi-label">💶 Facturación media / día</span>
+        <strong class="kpi-value" id="kpiRevenue">1.284 €</strong>
+        <span class="delta up">▲ 12,4 % vs semana anterior</span>
+      </article>
+      <article class="kpi">
+        <span class="kpi-label">🧾 Ticket medio por mesa</span>
+        <strong class="kpi-value">41,80 €</strong>
+        <span class="delta up">▲ 6,1 % · gracias a TapTab</span>
+      </article>
+      <article class="kpi">
+        <span class="kpi-label">⏱️ Tiempo medio en mesa</span>
+        <strong class="kpi-value">68 min</strong>
+        <span class="delta down">▼ 9 min · rotación +18 %</span>
+      </article>
+      <article class="kpi">
+        <span class="kpi-label">⭐ Valoración media</span>
+        <strong class="kpi-value">4,8 <span class="stars">★★★★★</span></strong>
+        <span class="delta up">312 reseñas · 2 nuevas hoy</span>
+      </article>
+    </div>
+
+    <div class="grid-2">
+      <!-- Chart -->
+      <article class="panel">
+        <div class="panel-head"><h2>Facturación por día</h2><span class="hint">últimos 7 días</span></div>
+        <div class="chart" id="chart">
+          <div class="bar" style="--h:52%"><i>942 €</i><span>Lun</span></div>
+          <div class="bar" style="--h:64%"><i>1.105 €</i><span>Mar</span></div>
+          <div class="bar" style="--h:58%"><i>1.020 €</i><span>Mié</span></div>
+          <div class="bar" style="--h:74%"><i>1.310 €</i><span>Jue</span></div>
+          <div class="bar" style="--h:92%"><i>1.640 €</i><span>Vie</span></div>
+          <div class="bar today" style="--h:100%"><i>1.860 €</i><span>Hoy</span></div>
+          <div class="bar" style="--h:44%"><i>820 €</i><span>Dom*</span></div>
+        </div>
+        <p class="chart-note">*Domingo estimado · Cierre habitual 22:00 h</p>
+      </article>
+
+      <!-- Occupancy -->
+      <article class="panel">
+        <div class="panel-head"><h2>Ocupación por mesa (ahora)</h2><span class="hint">en vivo</span></div>
+        <div class="tables-grid" id="tablesGrid"></div>
+        <div class="legend"><span><i class="sq free"></i>Libre</span><span><i class="sq busy"></i>Ocupada</span><span><i class="sq paid"></i>Pagando NFC</span></div>
+      </article>
+    </div>
+
+    <div class="grid-2">
+      <!-- Best sellers -->
+      <article class="panel">
+        <div class="panel-head"><h2>🏆 Platos más vendidos</h2><button class="link-btn" data-goto="menu">Gestionar carta →</button></div>
+        <ol class="ranking" id="ranking"></ol>
+      </article>
+
+      <!-- Insights -->
+      <article class="panel insight-panel">
+        <div class="panel-head"><h2>💡 Ajusta tu carta</h2><span class="badge-live">TapTab Insights</span></div>
+        <ul class="insights">
+          <li><b>🥘 Fideuà y Paella</b> concentran el 34 % de ventas. Sube su precio 1 €: el 82 % de clientes lo acepta sin quejarse.</li>
+          <li><b>🍷 El vino de la casa</b> solo se pide en 1 de cada 5 mesas. Añádelo como recomendación en entrantes (+9 % de adopción estimada).</li>
+          <li><b>⏰ Hora punta:</b> 13:30–15:00. Prepara comandas de bebidas antes de abrir la cocina para bajar 4 min el tiempo medio.</li>
+          <li><b>🌍 Turistas:</b> 38 % usa la carta en EN/FR. Destaca los platos con bandera de idioma en temporada alta.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== VIEW: ORDERS ===== -->
+  <section class="view" id="view-orders">
+    <div class="orders-head">
+      <p class="hint">Las comandas llegan directo desde el móvil del cliente (NFC Mesa). Pulsa una tarjeta para marcarla lista.</p>
+      <div class="filter-row">
+        <button class="chip active" data-filter="all">Todas</button>
+        <button class="chip" data-filter="nueva">Nuevas</button>
+        <button class="chip" data-filter="preparando">En cocina</button>
+        <button class="chip" data-filter="lista">Listas</button>
+      </div>
+    </div>
+    <div class="orders-grid" id="ordersGrid"></div>
+  </section>
+
+  <!-- ===== VIEW: REVIEWS ===== -->
+  <section class="view" id="view-reviews">
+    <div class="panel review-summary">
+      <div><strong class="big-num">4,8</strong><div class="stars">★★★★★</div><small>312 reseñas en Google</small></div>
+      <div class="bars">
+        <div><span>5★</span><div class="bar-track"><i style="width:84%"></i></div><span>84%</span></div>
+        <div><span>4★</span><div class="bar-track"><i style="width:11%"></i></div><span>11%</span></div>
+        <div><span>3★</span><div class="bar-track"><i style="width:3%"></i></div><span>3%</span></div>
+        <div><span>2★</span><div class="bar-track"><i style="width:1%"></i></div><span>1%</span></div>
+        <div><span>1★</span><div class="bar-track"><i style="width:1%"></i></div><span>1%</span></div>
+      </div>
+      <button class="btn-gold" id="reviewBooster">✨ Activar Review Booster</button>
+    </div>
+    <div class="reviews-feed" id="reviewsFeed"></div>
+  </section>
+
+  <!-- ===== VIEW: MENU MANAGER ===== -->
+  <section class="view" id="view-menu">
+    <article class="panel">
+      <div class="panel-head"><h2>🍽️ Tu carta · Recomendaciones del chef</h2><span class="hint">Lo que marques ★ aparecerá primero en la app del cliente</span></div>
+      <div class="menu-manager" id="menuManager"></div>
+      <div class="add-dish">
+        <input id="newDishName" placeholder="Nombre del plato… ej: Alcachofas de temporada">
+        <input id="newDishWhy" placeholder="Motivo: calidad / temporada…">
+        <button class="btn-gold" id="addDishBtn">+ Añadir recomendación</button>
+      </div>
+    </article>
+    <article class="panel">
+      <div class="panel-head"><h2>Vista previa · Así lo ve el cliente</h2></div>
+      <div class="phone-preview">
+        <div class="pp-head">TapTab · Mesa 7</div>
+        <div class="pp-reco" id="phonePreviewReco"></div>
+        <p class="pp-note">📱 Esta es la tarjeta que verá el comensal al tocar la placa NFC.</p>
+      </div>
+    </article>
+  </section>
+
+  <footer class="main-footer">TapTab Hostelero · Demo visual · Av. del General Avilés 67, Valencia · Soporte 24/7</footer>
+</main>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
